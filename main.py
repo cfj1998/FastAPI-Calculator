@@ -80,6 +80,8 @@ def division(a: float, b: float):
 
 @app.get("/square_root", tags=["Basic Operations"])
 def sqrt(a: float):
+    if a < 0:
+        raise HTTPException(status_code=400, detail="a must be positive")
     return math.sqrt(a)
 
 
